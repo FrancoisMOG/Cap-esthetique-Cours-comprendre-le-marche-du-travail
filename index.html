@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours : Comprendre le marché du travail - Esthétique</title>
+    <style>
+        /* --- 1. CSS VARIABLES & RESET --- */
+        :root {
+            /* Palette Esthétique & Bien-être (Mode Sombre Luxe) */
+            --bg-color: #1a0f14;       /* Fond Bordeaux Profond */
+            --panel-bg: #24151d;       /* Panneau légèrement plus clair */
+            --panel-bg-hover: #2f1b26;
+            --border-color: #4a2c35;   
+            --text-primary: #fdf2f5;   
+            --text-secondary: #d5a6ad; 
+            
+            --accent-primary: #ff9ff3; /* Rose Poudré (Doux) */
+            --accent-alert: #ff6b81;   /* Rouge Corail (Alerte) */
+            --accent-warn: #fbc531;    /* Or / Champagne (Attention) */
+            
+            --font-tech: 'Georgia', 'Times New Roman', serif; /* Typo Élégante */
+            --font-main: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            
+            --sidebar-width: 280px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. UTILITAIRES & EFFETS VISUELS --- */
+        .scanline-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.1));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.05; /* Réduit pour une esthétique plus douce */
+        }
+
+        @keyframes scanlineMove { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(0.95); } }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes radarSweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes targetMove {
+            0% { top: 20%; left: 20%; }
+            25% { top: 60%; left: 70%; }
+            50% { top: 70%; left: 30%; }
+            75% { top: 30%; left: 50%; }
+            100% { top: 20%; left: 20%; }
+        }
+        @keyframes soundWave { 0%, 100% { height: 20%; } 50% { height: 100%; } }
+
+        /* --- 3. LAYOUT --- */
+        .app-container { display: flex; min-height: 100vh; }
+
+        /* --- 4. SIDEBAR --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+            z-index: 100;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .brand {
+            font-family: var(--font-tech);
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .nav-list { list-style: none; }
+        .nav-item { margin-bottom: 0.25rem; }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 159, 243, 0.05);
+            color: var(--text-primary);
+            border-left-color: var(--accent-primary);
+        }
+        .nav-link.active { font-weight: 600; }
+
+        .sidebar-footer {
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-align: center;
+            font-family: var(--font-tech);
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        /* --- 5. MAIN CONTENT --- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2rem 3rem;
+            max-width: 1600px;
+            width: 100%;
+        }
+
+        /* --- 6. HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            animation: slideIn 0.6s ease-out;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-title h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; letter-spacing: -0.5px; font-family: var(--font-main); }
+        .header-subtitle { color: var(--accent-primary); font-size: 0.9rem; font-family: var(--font-tech); text-transform: uppercase; letter-spacing: 1px; font-style: italic; }
+
+        .sys-status {
+            display: flex;
+            gap: 1.5rem;
+            font-family: var(--font-tech);
+            font-size: 0.85rem;
+            background: rgba(0,0,0,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+        .status-item { display: flex; align-items: center; gap: 8px; }
+        .indicator {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-primary);
+            box-shadow: 0 0 8px var(--accent-primary);
+            animation: blink 2s infinite;
+        }
+        .indicator.red { background-color: var(--accent-alert); box-shadow: 0 0 8px var(--accent-alert); }
+
+        /* --- 7. SECTIONS & CARDS --- */
+        section { margin-bottom: 5rem; scroll-margin-top: 2rem; animation: slideIn 0.5s ease-out; }
+
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent-warn);
+            padding-left: 1rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            font-family: var(--font-main);
+        }
+        h2::before {
+            content: '//';
+            color: var(--border-color);
+            margin-right: 10px;
+            font-family: var(--font-tech);
+            font-weight: 300;
+        }
+
+        h3 { font-size: 1.2rem; margin: 2rem 0 1rem; color: var(--text-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; color: var(--text-secondary); max-width: 800px; }
+        ul { margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.5rem; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-warn);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            background-color: var(--panel-bg-hover);
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 20px; height: 20px;
+            background: linear-gradient(135deg, transparent 50%, var(--border-color) 50%);
+            transition: background 0.3s;
+        }
+        .card:hover::after { background: linear-gradient(135deg, transparent 50%, var(--accent-warn) 50%); }
+
+        .card-title {
+            font-family: var(--font-tech);
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 1rem;
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- 8. BOXES & TAGS --- */
+        .sys-box {
+            padding: 1rem 1.25rem;
+            border-radius: 4px;
+            margin: 1.5rem 0;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+        .sys-info { background-color: rgba(255, 159, 243, 0.05); border-color: var(--accent-primary); color: var(--text-primary); }
+        .sys-info strong { color: var(--accent-primary); }
+        .sys-warn { background-color: rgba(251, 197, 49, 0.05); border-color: var(--accent-warn); color: var(--text-primary); }
+        .sys-warn strong { color: var(--accent-warn); }
+        .sys-alert { background-color: rgba(255, 107, 129, 0.05); border-color: var(--accent-alert); color: var(--text-primary); }
+        .sys-alert strong { color: var(--accent-alert); }
+        .sys-icon { font-size: 1.2rem; line-height: 1; margin-top: 2px; }
+
+        .tag-container { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+        .tag {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-family: var(--font-tech);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+            cursor: default;
+        }
+        .tag:hover { border-color: var(--accent-warn); color: var(--accent-warn); background: rgba(251, 197, 49, 0.05); }
+
+        /* --- 9. ANIMATION SHOWCASE (Thème Beauté) --- */
+        .animation-showcase {
+            width: 100%;
+            height: 300px;
+            background-color: #000;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+        }
+        .sim-overlay {
+            position: absolute;
+            top: 10px; left: 10px;
+            color: var(--accent-primary);
+            font-family: var(--font-tech);
+            font-size: 0.8rem;
+            z-index: 10;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 6px;
+        }
+        .rec-indicator {
+            position: absolute;
+            top: 10px; right: 10px;
+            color: var(--accent-alert);
+            font-family: var(--font-tech);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 10;
+        }
+        .rec-dot {
+            width: 10px; height: 10px;
+            background-color: var(--accent-alert);
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+        .cam-grid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 159, 243, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 159, 243, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+        .radar-sweep {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 120%; height: 120%;
+            /* Adaptation des couleurs pour le thème esthétique */
+            background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 159, 243, 0.1) 60deg, rgba(255, 159, 243, 0.5) 90deg, transparent 91deg);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            animation: radarSweep 4s linear infinite;
+            pointer-events: none;
+        }
+        .target-box {
+            position: absolute;
+            width: 60px; height: 60px;
+            border: 2px dashed var(--accent-primary);
+            animation: targetMove 12s ease-in-out infinite;
+            box-shadow: 0 0 15px rgba(255, 159, 243, 0.3);
+            z-index: 5;
+            border-radius: 50%; /* Cercle plus doux */
+        }
+        .target-box::after {
+            content: 'BEAUTE';
+            position: absolute;
+            top: -20px; left: 0;
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            color: var(--accent-primary);
+            white-space: nowrap;
+        }
+        .scan-bar {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background-color: var(--accent-primary);
+            box-shadow: 0 0 10px var(--accent-primary);
+            opacity: 0.5;
+            animation: scanlineMove 3s linear infinite;
+        }
+
+        /* --- 10. PODCAST & PDF --- */
+        .media-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .podcast-player {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .podcast-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+        .track-info h4 { color: #fff; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .track-info span { font-family: var(--font-tech); font-size: 0.8rem; color: var(--accent-warn); }
+        .play-btn-outer {
+            width: 50px; height: 50px;
+            background: var(--accent-warn);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(251, 197, 49, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .play-btn-outer:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(251, 197, 49, 0.5); }
+        .play-icon {
+            width: 0; height: 0;
+            border-left: 16px solid #000;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            margin-left: 4px;
+        }
+        .podcast-player.playing .play-icon {
+            width: 14px; height: 14px;
+            background: #000;
+            border: none;
+            margin: 0;
+            border-radius: 2px;
+        }
+        .podcast-player.playing .play-icon::after {
+            content: '';
+            position: absolute;
+            width: 14px; height: 14px;
+            background: #000;
+            border-radius: 2px;
+            transform: translateX(18px);
+        }
+        .waveform { display: flex; align-items: center; gap: 4px; height: 40px; margin-bottom: 1.5rem; }
+        .bar { flex: 1; background-color: var(--border-color); border-radius: 2px; height: 20%; transition: background-color 0.3s; }
+        .podcast-player.playing .bar { background-color: var(--accent-warn); animation: soundWave 1s ease-in-out infinite; }
+        .bar:nth-child(1) { animation-duration: 0.8s; } .bar:nth-child(2) { animation-duration: 1.1s; }
+        .bar:nth-child(3) { animation-duration: 0.9s; } .bar:nth-child(4) { animation-duration: 1.2s; }
+        .bar:nth-child(5) { animation-duration: 0.7s; } .bar:nth-child(6) { animation-duration: 1.0s; }
+        .bar:nth-child(7) { animation-duration: 0.8s; } .bar:nth-child(8) { animation-duration: 1.1s; }
+        .bar:nth-child(9) { animation-duration: 0.9s; } .bar:nth-child(10) { animation-duration: 1.2s; }
+        .bar:nth-child(11) { animation-duration: 0.7s; } .bar:nth-child(12) { animation-duration: 1.0s; }
+
+        .progress-container { width: 100%; height: 4px; background-color: rgba(255,255,255,0.1); border-radius: 2px; cursor: pointer; position: relative; }
+        .progress-fill { width: 0%; height: 100%; background-color: var(--accent-warn); border-radius: 2px; transition: width 0.1s linear; }
+        .time-display { display: flex; justify-content: space-between; font-family: var(--font-tech); font-size: 0.75rem; color: var(--text-secondary); margin-top: 0.5rem; }
+
+        .pdf-card {
+            background-color: var(--panel-bg);
+            border: 1px dashed var(--accent-primary);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .pdf-card:hover { background-color: rgba(255, 159, 243, 0.05); border-style: solid; }
+        .pdf-icon { font-size: 3rem; margin-bottom: 1rem; color: var(--accent-primary); }
+        .pdf-title { color: #fff; font-weight: bold; margin-bottom: 0.5rem; }
+        .pdf-meta { font-family: var(--font-tech); font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        
+        .btn-download {
+            background-color: transparent; color: var(--accent-primary);
+            border: 1px solid var(--accent-primary);
+            padding: 0.75rem 1.5rem; font-family: var(--font-tech);
+            text-transform: uppercase; font-size: 0.8rem; border-radius: 4px;
+            cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+            text-decoration: none;
+        }
+        .btn-download:hover { background-color: var(--accent-primary); color: #000; }
+
+        /* --- 10.5 QUIZ BUTTON --- */
+        .quiz-container { text-align: center; margin-top: 4rem; margin-bottom: 4rem; padding: 2rem; border-top: 1px solid var(--border-color); }
+
+        .btn-quiz {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--accent-primary);
+            color: #000;
+            font-family: var(--font-tech);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 1rem 3rem;
+            border-radius: 50px; /* Forme pilule plus douce */
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255, 159, 243, 0.3);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-quiz::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .btn-quiz:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 159, 243, 0.5);
+            background-color: #fff;
+        }
+        .btn-quiz:hover::before { left: 100%; }
+
+        /* --- 11. FOOTER & MOBILE --- */
+        footer {
+            margin-top: 2rem; padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center; color: var(--text-secondary);
+            font-size: 0.8rem; font-family: var(--font-tech);
+        }
+        .mobile-toggle {
+            display: none; position: fixed; bottom: 20px; right: 20px;
+            background: var(--accent-primary); color: #000; border: none;
+            width: 56px; height: 56px; border-radius: 50%; z-index: 101;
+            font-size: 1.5rem; cursor: pointer; box-shadow: 0 0 20px rgba(255, 159, 243, 0.4);
+            transition: transform 0.2s; align-items: center; justify-content: center;
+        }
+        .mobile-toggle:active { transform: scale(0.95); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-warn); }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); box-shadow: 5px 0 20px rgba(0,0,0,0.5); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 1.5rem; padding-bottom: 80px; }
+            .mobile-toggle { display: flex; }
+            .media-container { grid-template-columns: 1fr; }
+            header { flex-direction: column; align-items: flex-start; }
+            .sys-status { width: 100%; justify-content: space-between; margin-top: 1rem; }
+            .btn-quiz { width: 100%; justify-content: center; padding: 1rem 1rem; }
+        }
+
+        /* --- 12. PRINT STYLES --- */
+        @media print {
+            .sidebar, .mobile-toggle, .scanline-overlay, .podcast-player, .quiz-container, .btn-download, .sys-status, .animation-showcase {
+                display: none !important;
+            }
+
+            body {
+                background-color: #fff;
+                color: #000;
+                font-size: 11pt;
+                line-height: 1.4;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .main-content {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            header {
+                border-bottom: 2px solid #000;
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+                color: #000;
+            }
+            .header-title h1 { font-size: 18pt; color: #000; margin: 0; font-family: 'Georgia', serif; }
+            .header-subtitle { color: #555; font-size: 10pt; font-style: italic; }
+
+            h2 {
+                font-size: 14pt;
+                color: #000;
+                border-left: 4px solid #fbc531;
+                margin-top: 1.5rem;
+                margin-bottom: 0.8rem;
+                page-break-after: avoid;
+                font-family: 'Georgia', serif;
+            }
+            h2::before { content: none; }
+            
+            h3 {
+                font-size: 12pt;
+                color: #333;
+                border-bottom: 1px solid #ccc;
+                margin-top: 1rem;
+                margin-bottom: 0.5rem;
+                page-break-after: avoid;
+            }
+
+            p, li, .sys-box { color: #000; font-size: 10pt; }
+            
+            .card-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+                margin-bottom: 1rem;
+                page-break-inside: avoid;
+            }
+
+            .card {
+                border: 1px solid #ccc;
+                background: none;
+                box-shadow: none;
+                padding: 0.5rem;
+                page-break-inside: avoid;
+            }
+            .card::after { content: none; }
+            .card:hover { transform: none; border-color: #ccc; }
+
+            .card-title {
+                color: #000;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 0.2rem;
+                margin-bottom: 0.5rem;
+                font-family: 'Georgia', serif;
+            }
+
+            ul { padding-left: 1.2rem; margin-bottom: 0.5rem; }
+            
+            .sys-box {
+                border: 1px solid #eee;
+                background-color: #f9f9f9;
+                padding: 0.5rem;
+                margin: 0.5rem 0;
+            }
+            .sys-info { border-color: #000; }
+            .sys-warn { border-color: #fbc531; }
+            .sys-alert { border-color: #ff6b81; }
+            
+            .tag-container { display: none; }
+
+            footer {
+                border-top: 1px solid #ccc;
+                margin-top: 2rem;
+                font-size: 8pt;
+                color: #777;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanline-overlay"></div>
+
+    <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Ouvrir le menu">☰</button>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <nav class="sidebar" id="sidebar">
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                ESTHÉTIQUE PRO
+            </div>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="#intro" class="nav-link active">0. Introduction</a></li>
+                <li class="nav-item"><a href="#reality" class="nav-link">1. Réalité du secteur</a></li>
+                <li class="nav-item"><a href="#resources" class="nav-link">2. Ressources (Audio/PDF)</a></li>
+                <li class="nav-item"><a href="#demand" class="nav-link">3. Demande du marché</a></li>
+                <li class="nav-item"><a href="#elements" class="nav-link">4. Éléments clés</a></li>
+                <li class="nav-item"><a href="#sectors" class="nav-link">5. Secteurs qui recrutent</a></li>
+                <li class="nav-item"><a href="#skills" class="nav-link">6. Compétences</a></li>
+                <li class="nav-item"><a href="#advice" class="nav-link">7. Conseils pratiques</a></li>
+                <li class="nav-item"><a href="#synthesis" class="nav-link">8. Synthèse</a></li>
+                <li class="nav-item"><a href="#quiz-section" class="nav-link">9. Quiz</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                CAP ESTHÉTIQUE<br>
+                CONNÉCTÉ AU RÉSEAU
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header>
+                <div class="header-title">
+                    <h1>Comprendre le marché du travail en esthétique</h1>
+                    <div class="header-subtitle">CAP Esthétique Cosmétique Parfumerie</div>
+                </div>
+                <div class="sys-status">
+                    <div class="status-item">
+                        <span class="indicator"></span> DISPONIBILITÉ ACTIF
+                    </div>
+                    <div class="status-item" id="clock">
+                        00:00:00
+                    </div>
+                </div>
+            </header>
+
+            <!-- 0. INTRODUCTION -->
+            <section id="intro">
+                <div class="card" style="border-left: 4px solid var(--accent-primary);">
+                    <h2 style="border:none; padding:0; margin-bottom: 1rem;">Introduction</h2>
+                    <p>Le secteur de l’esthétique est un univers dynamique, exigeant et en constante évolution. Les titulaires du CAP Esthétique peuvent travailler dans des environnements variés : instituts, spas, parfumeries, ongleries, centres spécialisés, entreprises de beauté, ou encore à domicile.</p>
+                    <p>Pour réussir leur insertion, les apprenants doivent comprendre :</p>
+                    <ul>
+                        <li>la réalité du marché,</li>
+                        <li>les attentes des employeurs,</li>
+                        <li>les compétences techniques et relationnelles recherchées,</li>
+                        <li>les secteurs qui recrutent,</li>
+                        <li>comment se positionner efficacement.</li>
+                    </ul>
+                    <div class="sys-box sys-info">
+                        <div class="sys-icon">💎</div>
+                        <div>
+                            <strong>OBJECTIF DU COURS :</strong><br>
+                            Ce cours donne une vision claire et opérationnelle du marché actuel.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. RÉALITÉ DU SECTEUR -->
+            <section id="reality">
+                <h2>1. La réalité du secteur de l’esthétique</h2>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-title">1.1 Un secteur passionnant mais exigeant</span>
+                        <p>Le métier repose sur trois piliers :</p>
+                        <ul>
+                            <li>la technique (soins, épilation, manucurie, maquillage),</li>
+                            <li>la relation client,</li>
+                            <li>la vente et le conseil.</li>
+                        </ul>
+                        <div class="sys-box sys-info">
+                            <strong>À RETENIR :</strong> L’esthétique est un métier technique, commercial et relationnel.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">1.2 Les conditions de travail</span>
+                        <ul>
+                            <li>Travail debout.</li>
+                            <li>Horaires variables (samedi, périodes fortes : fêtes, été).</li>
+                            <li>Contact permanent avec la clientèle.</li>
+                            <li>Respect strict des règles d’hygiène et de sécurité.</li>
+                        </ul>
+                        <div class="sys-box sys-alert">
+                            <strong>ERREUR FRÉQUENTE :</strong> Penser que le métier se limite aux soins → la vente représente une part essentielle du travail.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">1.3 Les évolutions du secteur</span>
+                        <ul>
+                            <li>Explosion du marché du bien être.</li>
+                            <li>Développement des spas, centres spécialisés, bar à ongles, bar à sourcils.</li>
+                            <li>Montée en puissance du digital (réseaux sociaux, prise de RDV en ligne).</li>
+                            <li>Demande croissante pour des prestations rapides et ciblées.</li>
+                        </ul>
+                        <div class="sys-box sys-warn">
+                            <strong>EXEMPLE :</strong> Les bars à sourcils recrutent des esthéticiennes capables de réaliser des prestations rapides (épilation, teinture, brow lift).
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. RESSOURCES -->
+            <section id="resources">
+                <h2>2️⃣ Ressources Complémentaires</h2>
+                <p>Accédez aux supports audio et écrits pour compléter votre formation.</p>
+                <div class="media-container">
+                    
+                    <!-- PODCAST PLAYER -->
+                    <div class="podcast-player" id="podcastPlayer">
+                        <!-- MISE À JOUR AUDIO ESTHÉTIQUE -->
+                        <audio id="courseAudio" src="comprendre le marche de l'emploi esthétique.m4a"></audio>
+
+                        <div class="podcast-header">
+                            <div class="track-info">
+                                <h4>Comprendre le marché de l'emploi</h4>
+                                <span>AUDIO • Support de cours</span>
+                            </div>
+                            <div class="play-btn-outer" onclick="togglePodcast()">
+                                <div class="play-icon"></div>
+                            </div>
+                        </div>
+                        <div class="waveform">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+                        <div class="progress-container" onclick="seekPodcast(event)">
+                            <div class="progress-fill" id="progressBar"></div>
+                        </div>
+                        <div class="time-display">
+                            <span id="currentTime">00:00</span>
+                            <span id="totalTime">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- PDF DOWNLOAD -->
+                    <div class="pdf-card">
+                        <div class="pdf-icon">📄</div>
+                        <div class="pdf-title">Support de cours</div>
+                        <div class="pdf-meta">comprendre le marche de l'emploi esthétique.pdf</div>
+                        
+                        <!-- MISE À JOUR PDF ESTHÉTIQUE -->
+                        <a href="comprendre le marche de l'emploi esthétique.pdf" class="btn-download" download>
+                            <span>⬇</span> Télécharger
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. DEMANDE ACTUELLE -->
+            <section id="demand">
+                <h2>3️⃣ La demande actuelle du marché</h2>
+                
+                <h3>3.1 Un secteur qui recrute</h3>
+                <div class="sys-box sys-warn" style="margin-bottom: 1.5rem;">
+                    <strong>OBSERVATION :</strong> Les employeurs recherchent des profils polyvalents, autonomes, orientés client et capables de vendre. Le CAP Esthétique est un diplôme très employable.
+                </div>
+
+                <h3>3.2 Les tendances du recrutement</h3>
+                <ul>
+                    <li>Forte demande en épilation, soins visage, manucure, maquillage.</li>
+                    <li>Besoin de profils spécialisés :
+                        <ul>
+                            <li>prothésie ongulaire,</li>
+                            <li>extensions de cils,</li>
+                            <li>massages bien être (selon réglementation).</li>
+                        </ul>
+                    </li>
+                    <li>Recrutement saisonnier dans les spas hôteliers et centres de vacances.</li>
+                </ul>
+
+                <h3>3.3 Les types de contrats</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-title">Types de contrats</span>
+                        <ul>
+                            <li><strong>CDI</strong> (instituts, parfumeries).</li>
+                            <li><strong>CDD</strong> saisonniers (spas, centres de vacances).</li>
+                            <li><strong>Intérim</strong> (pics d’activité).</li>
+                            <li><strong>Auto entrepreneuriat</strong> (à domicile, cabine indépendante).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. ÉLÉMENTS IMPORTANTS -->
+            <section id="elements">
+                <h2>4️⃣ Les éléments importants à connaître</h2>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-title">4.1 Les prestations incontournables</span>
+                        <ul>
+                            <li>Épilation.</li>
+                            <li>Soins visage.</li>
+                            <li>Beauté des mains et des pieds.</li>
+                            <li>Maquillage jour/soir.</li>
+                            <li>Vente et conseil.</li>
+                        </ul>
+                        <div class="sys-box sys-info">
+                            <strong>ASTUCE :</strong> Les employeurs apprécient les esthéticiennes qui savent vendre un produit adapté après un soin.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">4.2 Les règles d’hygiène et de sécurité</span>
+                        <ul>
+                            <li>Désinfection du matériel.</li>
+                            <li>Gestion des déchets.</li>
+                            <li>Hygiène des mains.</li>
+                            <li>Protocoles stricts selon les prestations.</li>
+                        </ul>
+                        <div class="sys-box sys-alert">
+                            <strong>ERREUR FRÉQUENTE :</strong> Oublier de justifier les gestes d’hygiène en entretien → cela rassure fortement les employeurs.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">4.3 Les compétences commerciales</span>
+                        <ul>
+                            <li>Accueil et prise en charge.</li>
+                            <li>Analyse des besoins.</li>
+                            <li>Argumentation.</li>
+                            <li>Fidélisation.</li>
+                            <li>Encaissement.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. SECTEURS QUI RECRUTENT -->
+            <section id="sectors">
+                <h2>5️⃣ Les secteurs qui recrutent</h2>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-title">5.1 Les instituts de beauté</span>
+                        <p>Le principal employeur.</p>
+                        <p><strong>Polyvalence indispensable.</strong></p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">5.2 Les parfumeries et enseignes spécialisées</span>
+                        <p>Sephora, Marionnaud, Nocibé…</p>
+                        <p>Forte dimension vente.</p>
+                        <div class="sys-box sys-warn">
+                            <strong>EXEMPLE :</strong> Une esthéticienne en parfumerie doit savoir réaliser un maquillage flash pour orienter vers un produit.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">5.3 Les spas et centres bien être</span>
+                        <p>Hôtels, thalassos, centres thermaux.</p>
+                        <p>Importance du soin corps et de la relation client premium.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <span class="card-title">5.4 Les bars spécialisés</span>
+                        <ul>
+                            <li>Ongles.</li>
+                            <li>Sourcils.</li>
+                            <li>Lashes.</li>
+                        </ul>
+                        <div class="sys-box sys-info">
+                            <strong>NOTE :</strong> Ces structures recherchent des profils rapides, précis, efficaces.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">5.5 L’esthétique à domicile</span>
+                        <p>Très développé en zones rurales.</p>
+                        <p>Demande une bonne organisation et un sens commercial affirmé.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. COMPÉTENCES -->
+            <section id="skills">
+                <h2>6️⃣ Les compétences recherchées</h2>
+
+                <h3>6.1 Compétences techniques</h3>
+                <div class="tag-container" style="margin-bottom: 2rem;">
+                    <span class="tag">Maîtrise des protocoles CAP</span>
+                    <span class="tag">Rapidité et précision</span>
+                    <span class="tag">Adaptation aux marques</span>
+                    <span class="tag">Hygiène irréprochable</span>
+                    <span class="tag">Soins visage</span>
+                    <span class="tag">Maquillage</span>
+                </div>
+
+                <h3>6.2 Compétences comportementales</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <ul>
+                            <li>Sourire et posture professionnelle.</li>
+                            <li>Discrétion.</li>
+                            <li>Empathie.</li>
+                            <li>Gestion du stress.</li>
+                            <li>Capacité à rassurer.</li>
+                        </ul>
+                        <div class="sys-box sys-info">
+                            <strong>À RETENIR :</strong> Le savoir être est aussi important que la technique.
+                        </div>
+                    </div>
+                </div>
+
+                <h3>6.3 Compétences transversales</h3>
+                <ul>
+                    <li>Vente et conseil.</li>
+                    <li>Organisation.</li>
+                    <li>Gestion du temps.</li>
+                    <li>Utilisation des outils numériques (logiciels de RDV, réseaux sociaux).</li>
+                </ul>
+            </section>
+
+            <!-- 7. CONSEILS PRATIQUES (NOUVEAU CONTENU) -->
+            <section id="advice">
+                <h2>7️⃣ Conseils pratiques pour réussir son insertion</h2>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-title">7.1 Construire un CV professionnel</span>
+                        <p>Mettre en avant :</p>
+                        <ul>
+                            <li>les prestations maîtrisées,</li>
+                            <li>les marques utilisées,</li>
+                            <li>les stages réalisés,</li>
+                            <li>les compétences commerciales.</li>
+                        </ul>
+                        <div class="sys-box sys-info">
+                            <strong>ASTUCE :</strong> Utiliser des verbes d’action : accueillir, conseiller, réaliser, analyser, fidéliser.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">7.2 Préparer l’entretien</span>
+                        <p><strong>Questions fréquentes :</strong></p>
+                        <ul>
+                            <li>“Quelle prestation maîtrisez vous le mieux ?”</li>
+                            <li>“Comment réagissez vous face à une cliente stressée ?”</li>
+                            <li>“Comment conseillez vous un produit après un soin ?”</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-title">7.3 Comprendre les attentes employeurs</span>
+                        <ul>
+                            <li>Ponctualité.</li>
+                            <li>Présentation soignée.</li>
+                            <li>Respect des protocoles.</li>
+                            <li>Sens du service.</li>
+                            <li>Motivation visible.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SYNTHÈSE -->
+            <section id="synthesis">
+                <h2>Synthèse – Messages clés</h2>
+                <div class="card" style="background: linear-gradient(145deg, #24151d, #1a0f14); border: 1px solid var(--accent-warn);">
+                    <ul>
+                        <li>Le secteur de l’esthétique est riche en opportunités.</li>
+                        <li>Les employeurs recherchent des profils polyvalents, professionnels, orientés client.</li>
+                        <li>Le CAP Esthétique permet d’accéder à de nombreux secteurs : instituts, parfumeries, spas, bars spécialisés, domicile.</li>
+                        <li>Une bonne insertion repose sur :
+                            <ul>
+                                <li>un CV clair et orienté compétences,</li>
+                                <li>une posture professionnelle solide,</li>
+                                <li>une maîtrise des prestations de base,</li>
+                                <li>une capacité à vendre et conseiller.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- QUIZ BUTTON -->
+            <section id="quiz-section">
+                <div class="quiz-container">
+                    <h3 style="margin-bottom: 1.5rem; color: #fff;">PRÊT POUR L'ÉVALUATION ?</h3>
+                    <!-- MISE À JOUR LIEN QUIZ ESTHÉTIQUE -->
+                    <a href="https://francoismog.github.io/CAP-Esth-quie-Quiz-comprendre-le-marche-du-travail/" target="_blank" class="btn-quiz">
+                        <span>📝</span> LANCER LE QUIZ
+                    </a>
+                </div>
+            </section>
+
+            <footer>
+                <p>&copy; 2023 - FORMATION CAP ESTHÉTIQUE - INSERTION PROFESSIONNELLE</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // --- 1. HORLOGE ---
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('fr-FR', { hour12: false });
+            const dateString = now.toLocaleDateString('fr-FR');
+            document.getElementById('clock').innerHTML = `${dateString} <span style="color:var(--accent-primary)">${timeString}</span>`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- 2. MOBILE SIDEBAR ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+            const btn = document.querySelector('.mobile-toggle');
+            btn.innerHTML = sidebar.classList.contains('open') ? '✕' : '☰';
+        }
+
+        // --- 3. PODCAST PLAYER ---
+        const audio = document.getElementById('courseAudio');
+        const player = document.getElementById('podcastPlayer');
+
+        audio.addEventListener('loadedmetadata', function() {
+            const duration = audio.duration;
+            const mins = Math.floor(duration / 60).toString().padStart(2, '0');
+            const secs = Math.floor(duration % 60).toString().padStart(2, '0');
+            document.getElementById('totalTime').innerText = `${mins}:${secs}`;
+        });
+
+        function togglePodcast() {
+            if (audio.paused) {
+                audio.play();
+                player.classList.add('playing');
+            } else {
+                audio.pause();
+                player.classList.remove('playing');
+            }
+        }
+
+        audio.addEventListener('timeupdate', function() {
+            const percent = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('progressBar').style.width = percent + '%';
+            
+            const mins = Math.floor(audio.currentTime / 60).toString().padStart(2, '0');
+            const secs = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+            document.getElementById('currentTime').innerText = `${mins}:${secs}`;
+        });
+
+        audio.addEventListener('ended', function() {
+            player.classList.remove('playing');
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('currentTime').innerText = '00:00';
+        });
+
+        function seekPodcast(e) {
+            const container = e.currentTarget;
+            const clickX = e.offsetX;
+            const width = container.offsetWidth;
+            const duration = audio.duration;
+            
+            if(duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        // --- 4. ACTIVE LINK HIGHLIGHT ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-20% 0px -60% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href').startsWith('#')) {
+                    e.preventDefault();
+                    document.getElementById('sidebar').classList.remove('open');
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
